@@ -1,0 +1,27 @@
+﻿@model CampusMarket.Models.Category
+
+@{
+    ViewData["Title"] = "Sterge categorie";
+}
+
+<h2>Sterge categorie</h2>
+<hr />
+
+<div class="alert alert-danger" role="alert">
+    <h5 class="alert-heading">Atentie!</h5>
+    <p class="mb-1">
+        Esti sigur ca vrei sa stergi categoria <strong>@Model.Name</strong>?
+    </p>
+    <p class="mb-0">
+        Aceasta actiune este ireversibila si <strong>va sterge definitiv si toate anunturile din aceasta categorie</strong>
+        (@Model.Listings.Count @(Model.Listings.Count == 1 ? "anunt existent" : "anunturi existente") in prezent).
+    </p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="CategoryId" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Confirma stergerea</button>
+        <a asp-action="Index" class="btn btn-secondary">Renunta</a>
+    </div>
+</form>

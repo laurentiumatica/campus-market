@@ -1,0 +1,50 @@
+﻿@model IEnumerable<CampusMarket.Models.Category>
+
+@{
+    ViewData["Title"] = "Categorii";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Administrare categorii</h2>
+    <a asp-action="Create" class="btn btn-primary">Adauga categorie</a>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Nu exista inca nicio categorie. Foloseste butonul de mai sus pentru a adauga una.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Nume categorie</th>
+                <th>Numar anunturi</th>
+                <th class="text-end">Actiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td>@category.Name</td>
+                    <td>@category.Listings.Count</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@category.CategoryId" class="btn btn-sm btn-outline-secondary">Editeaza</a>
+                        <a asp-action="Delete" asp-route-id="@category.CategoryId" class="btn btn-sm btn-outline-danger">Sterge</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

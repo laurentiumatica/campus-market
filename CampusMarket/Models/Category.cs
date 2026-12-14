@@ -9,7 +9,8 @@ public class Category
 {
     [Key] public int CategoryId { get; set; }
     
-    [Required] public string Name { get; set; } =  string.Empty;
+    [Required(ErrorMessage = "Numele categoriei este obligatoriu.")] 
+    public string Name { get; set; } =  string.Empty;
     
     public List<Listing> Listings { get; set; } = new List<Listing>();
 }
