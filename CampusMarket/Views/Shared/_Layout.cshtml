@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using CampusMarket.Models;
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
@@ -31,7 +33,8 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Categorii</a>
                         </li>
-                    } 
+                    }
+                    @await Component.InvokeAsync("Category")
                 </ul>
                 <partial name="_LoginPartial"/>
             </div>
