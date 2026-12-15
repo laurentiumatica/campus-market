@@ -1,0 +1,7 @@
+@model List<Category>
+
+@foreach(var category in Model){
+    <li class="nav-item">
+        <a class="nav-link text-dark" href="/Listings?categoryId=@category.CategoryId">@category.Name</a>
+    </li>
+}
