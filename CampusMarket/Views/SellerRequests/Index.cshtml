@@ -1,0 +1,90 @@
+@model IEnumerable<CampusMarket.Models.SellerRequest>
+
+@{
+    ViewData["Title"] = "Devino vanzator";
+    var isSeller = (bool)ViewBag.IsSeller;
+    var hasPending = (bool)ViewBag.HasPending;
+
+    string StatusText(SellerRequestApprovalStatus status) => status switch
+    {
+        SellerRequestApprovalStatus.InAsteptare => "In asteptare",
+        SellerRequestApprovalStatus.Aprobat => "Aprobata",
+        SellerRequestApprovalStatus.Respins => "Respinsa",
+        _ => status.ToString()
+    };
+
+    string StatusBadge(SellerRequestApprovalStatus status) => status switch
+    {
+        SellerRequestApprovalStatus.InAsteptare => "bg-warning text-dark",
+        SellerRequestApprovalStatus.Aprobat => "bg-success",
+        SellerRequestApprovalStatus.Respins => "bg-danger",
+        _ => "bg-secondary"
+    };
+}
+
+<h2>Devino vanzator</h2>
+<hr />
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (isSeller)
+{
+    <div class="alert alert-success">Esti deja vanzator.</div>
+}
+else if (hasPending)
+{
+    <div class="alert alert-info">
+        Ai o cerere in asteptare. Poti trimite una noua dupa ce aceasta este analizata.
+    </div>
+}
+else
+{
+    <form asp-action="Create" method="post" class="mb-4">
+        <button type="submit" class="btn btn-primary">Trimite cererea</button>
+    </form>
+}
+
+<h4>Cererile mele</h4>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary">Nu ai trimis nicio cerere pana acum.</div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Data trimiterii</th>
+                <th>Stare</th>
+                <th>Data analizei</th>
+                <th>Mesaj de la admin</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var request in Model)
+            {
+                <tr>
+                    <td>@request.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td><span class="badge @StatusBadge(request.Status)">@StatusText(request.Status)</span></td>
+                    <td>@(request.ReviewedAt?.ToLocalTime().ToString("dd.MM.yyyy HH:mm") ?? "-")</td>
+                    <td>@(string.IsNullOrWhiteSpace(request.AdminFeedback) ? "-" : request.AdminFeedback)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

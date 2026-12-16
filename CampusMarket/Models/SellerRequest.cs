@@ -1,8 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-using CampusMarket.Models;
-
-using Microsoft.EntityFrameworkCore;
+namespace CampusMarket.Models;
 
 public enum SellerRequestApprovalStatus //enum pentru statusul de aprobare al request-ului
 {
@@ -15,10 +13,10 @@ public class SellerRequest
 {
     [Key] public int SellerRequestId { get; set; }
     [Required] public string UserId { get; set; } = string.Empty;
-    [Required] public SellerRequestApprovalStatus Status { get; set; }
-    [Required] public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public SellerRequestApprovalStatus Status { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? ReviewedAt { get; set; } = null;
     public string? AdminFeedback { get; set; } = null;
 
-    public ApplicationUser User { get; set; }
+    public ApplicationUser? User { get; set; }
 }
