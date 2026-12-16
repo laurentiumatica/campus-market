@@ -8,6 +8,7 @@
     <title>@ViewData["Title"] - CampusMarket</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/CampusMarket.styles.css" asp-append-version="true"/>
 </head>
@@ -31,10 +32,32 @@
                     @if (User.IsInRole("Admin"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Categorii</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Administrare categorii</a>
                         </li>
                     }
-                    @await Component.InvokeAsync("Category")
+                    <li class="nav-item dropdown">
+                        <a class="nav-link text-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categorii</a>
+                        <ul class="dropdown-menu">
+                            @await Component.InvokeAsync("Category")
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    @if (User.IsInRole("User"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#" title="Coș" aria-label="Coș"><i class="bi bi-cart"></i></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#" title="Favorite" aria-label="Favorite"><i class="bi bi-star"></i></a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Seller"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">Anunturile mele</a>
+                        </li>
+                    }
                 </ul>
                 <partial name="_LoginPartial"/>
             </div>
