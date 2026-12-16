@@ -52,6 +52,12 @@
                             <a class="nav-link text-dark" href="#" title="Favorite" aria-label="Favorite"><i class="bi bi-star"></i></a>
                         </li>
                     }
+                    @if (User.IsInRole("User") && !User.IsInRole("Seller"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="SellerRequests" asp-action="Index">Devino vanzator</a>
+                        </li>
+                    }
                     @if (User.IsInRole("Seller"))
                     {
                         <li class="nav-item">
