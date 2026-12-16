@@ -39,16 +39,9 @@ public class CategoriesController : Controller
     public async Task<IActionResult> Create([Bind("Name")] Category category)
     {
         var normalizedName = (category.Name ?? string.Empty).Trim();
-        category.Name = normalizedName;
+        category.Name = normalizedName; // name e required in category,deci daca e null/empty ModelState primeste o eroare
 
-        if (string.IsNullOrEmpty(normalizedName))
-        {
-            if (ModelState[nameof(Category.Name)]?.Errors.Count == 0)
-            {
-                ModelState.AddModelError(nameof(Category.Name), "Numele categoriei este obligatoriu.");
-            }
-        }
-        else
+        if (ModelState.IsValid) // daca numele nu e gol sau empty,interogam baza de date pentru duplicate de nume
         {
             var exists = await _db.Categories
                 .AnyAsync(c => c.Name.ToLower() == normalizedName.ToLower());
@@ -108,17 +101,10 @@ public class CategoriesController : Controller
         var normalizedName = (category.Name ?? string.Empty).Trim();
         category.Name = normalizedName;
 
-        if (string.IsNullOrEmpty(normalizedName))
-        {
-            if (ModelState[nameof(Category.Name)]?.Errors.Count == 0)
-            {
-                ModelState.AddModelError(nameof(Category.Name), "Numele categoriei este obligatoriu.");
-            }
-        }
-        else
+        if (ModelState.IsValid) // asemenea ca la create,daca avem nume,verificam pt duplicate
         {
             var duplicate = await _db.Categories
-                .AnyAsync(c => c.CategoryId != id && c.Name.ToLower() == normalizedName.ToLower());
+            .AnyAsync(c => c.CategoryId != id && c.Name.ToLower() == normalizedName.ToLower());
 
             if (duplicate)
             {
@@ -166,7 +152,7 @@ public class CategoriesController : Controller
     {
         var category = await _db.Categories
             .Include(c => c.Listings)
-            .FirstOrDefaultAsync(c => c.CategoryId == id);
+            .FirstOrDefaultAsync(c => c.CategoryId == id);  
 
         if (category == null)
         {
