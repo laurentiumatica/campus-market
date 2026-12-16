@@ -8,3 +8,6 @@ obj/
 
 # DB
 *.db
+
+# User-specific files
+*.user
