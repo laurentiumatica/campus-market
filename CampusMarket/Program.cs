@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using CampusMarket.Data;
 using CampusMarket.Models;
+using CampusMarket.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Home/AccessDenied";
 });
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IImageStorage, LocalImageStorage>();
 
 var app = builder.Build();
 
@@ -36,6 +38,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
