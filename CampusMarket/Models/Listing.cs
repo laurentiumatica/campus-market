@@ -51,4 +51,8 @@ public class Listing
     public int CategoryId { get; set; }
     
     public Category? Category { get; set; }
+    
+    public string? UserId { get; set; }
+    
+    public virtual ApplicationUser? User { get; set; }
 }

@@ -142,7 +142,8 @@ public class SeedData
                         Stock = 1,
                         Condition = ProductCondition.Folosit,
                         ApprovalStatus = ListingApprovalStatus.Aprobat,
-                        Category = manuale
+                        Category = manuale,
+                        UserId = "6beaa8d9-4eb7-415d-aef6-2ca95b422fa1"
                     },
                     new Listing
                     {
@@ -153,7 +154,8 @@ public class SeedData
                         Stock = 2,
                         Condition = ProductCondition.CaNou,
                         ApprovalStatus = ListingApprovalStatus.Aprobat,
-                        Category = manuale
+                        Category = manuale,
+                        UserId = "6beaa8d9-4eb7-415d-aef6-2ca95b422fa1"
                     },
                     new Listing
                     {
@@ -164,7 +166,8 @@ public class SeedData
                         Stock = 1,
                         Condition = ProductCondition.CaNou,
                         ApprovalStatus = ListingApprovalStatus.Aprobat,
-                        Category = electronice
+                        Category = electronice,
+                        UserId = "6beaa8d9-4eb7-415d-aef6-2ca95b422fa1"
                     },
                     new Listing
                     {
@@ -175,7 +178,8 @@ public class SeedData
                         Stock = 3,
                         Condition = ProductCondition.Nou,
                         ApprovalStatus = ListingApprovalStatus.Aprobat,
-                        Category = electronice
+                        Category = electronice,
+                        UserId = "6beaa8d9-4eb7-415d-aef6-2ca95b422fa1"
                     },
                     new Listing
                     {
@@ -186,7 +190,8 @@ public class SeedData
                         Stock = 10,
                         Condition = ProductCondition.Nou,
                         ApprovalStatus = ListingApprovalStatus.Aprobat,
-                        Category = rechizite
+                        Category = rechizite,
+                        UserId = "6beaa8d9-4eb7-415d-aef6-2ca95b422fa1"
                     }
                 );
             }
