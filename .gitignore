@@ -12,3 +12,4 @@ obj/
 # User-specific files
 *.user
 CampusMarket/wwwroot/uploads/
+.mcp.json
