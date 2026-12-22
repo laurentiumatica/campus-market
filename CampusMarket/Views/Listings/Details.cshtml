@@ -1,0 +1,47 @@
+@model Listing
+
+@{
+    ViewData["Title"] = Model.Title;
+
+    // textul afisat pentru starea produsului (enum-ul nu are spatii: CaNou)
+    var conditionText = Model.Condition switch
+    {
+        ProductCondition.Nou => "Nou",
+        ProductCondition.CaNou => "Ca nou",
+        ProductCondition.Folosit => "Folosit",
+        _ => "-"
+    };
+}
+
+<a asp-action="Index" class="btn btn-link px-0 mb-3">&laquo; Inapoi la anunturi</a>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm w-100 listing-img-details" alt="@Model.Title" />
+    </div>
+
+    <div class="col-md-6">
+        <span class="badge bg-secondary mb-2">@Model.Category?.Name</span>
+        <h2>@Model.Title</h2>
+        <p class="fs-3 fw-bold">@Model.Price lei</p>
+
+        <ul class="list-unstyled">
+            <li><strong>Starea produsului:</strong> @conditionText</li>
+            <li>
+                <strong>Stoc:</strong>
+                @if (Model.Stock > 0)
+                {
+                    <span>@Model.Stock buc.</span>
+                }
+                else
+                {
+                    <span class="text-danger">Produsul nu mai este disponibil.</span>
+                }
+            </li>
+            <li><strong>Vanzator:</strong> @Model.User?.FullName</li>
+        </ul>
+
+        <h5 class="mt-4">Descriere</h5>
+        <p>@Model.Description</p>
+    </div>
+</div>
