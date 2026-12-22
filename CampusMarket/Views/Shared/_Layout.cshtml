@@ -64,6 +64,9 @@
                     @if (User.IsInRole("Seller"))
                     {
                         <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Listings" asp-action="Create">Adauga anunt</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link text-dark" href="#">Anunturile mele</a>
                         </li>
                     }

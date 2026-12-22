@@ -1,0 +1,70 @@
+@model ListingFormViewModel
+
+@{
+    ViewData["Title"] = "Anunt nou";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="mb-4">Propune un anunt nou</h2>
+        
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Titlu</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Descriere</label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Price" class="form-label">Pret (lei)</label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Stock" class="form-label">Stoc (bucati)</label>
+                    <input asp-for="Stock" class="form-control" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Condition" class="form-label">Starea produsului</label>
+                    <select asp-for="Condition" asp-items="Html.GetEnumSelectList<ProductCondition>()" class="form-select">
+                        <option value="">-- Alege starea --</option>
+                    </select>
+                    <span asp-validation-for="Condition" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategoryId" class="form-label">Categorie</label>
+                    <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                        <option value="">-- Alege categoria --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Image" class="form-label">Imagine (jpg, jpeg, png, webp, max 5 MB)</label>
+                <input asp-for="Image" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Trimite spre aprobare</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Renunta</a>
+        </form>
+    </div>
+</div>
+
+@* scripturile pentru validarea in browser *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

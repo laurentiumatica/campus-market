@@ -1,7 +1,11 @@
 using CampusMarket.Data;
 using CampusMarket.Models;
+using CampusMarket.Services;
 
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace CampusMarket.Controllers;
@@ -10,10 +14,14 @@ namespace CampusMarket.Controllers;
 public class ListingsController : Controller
 {
     private readonly ApplicationDbContext _db;
+    private readonly IImageStorage _imageStorage;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public ListingsController(ApplicationDbContext db)
+    public ListingsController(ApplicationDbContext db, IImageStorage imageStorage, UserManager<ApplicationUser> userManager)
     {
         _db = db;
+        _imageStorage = imageStorage;
+        _userManager = userManager;
     }
 
     public async Task<IActionResult> Index(int? categoryId)
@@ -89,5 +97,85 @@ public class ListingsController : Controller
         }
 
         return View(listing);
+    }
+    
+    // GET: afiseaza formularul gol
+    [Authorize(Roles = "Seller")]
+    [HttpGet]
+    public async Task<IActionResult> Create()
+    {
+        var model = new ListingFormViewModel
+        {
+            Categories = await GetAllCategories()
+        };
+
+        return View(model);
+    }
+
+    // POST: primeste formularul completat
+    [Authorize(Roles = "Seller")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(ListingFormViewModel model)
+    {
+        // verificam extensia si marimea pozei
+        if (model.Image != null)
+        {
+            var imageError = _imageStorage.ValidateImage(model.Image);
+            if (imageError != null)
+            {
+                ModelState.AddModelError(nameof(model.Image), imageError);
+            }
+        }
+
+        // categoria aleasa trebuie sa existe in baza de date
+        if (model.CategoryId != null && !await _db.Categories.AnyAsync(c => c.CategoryId == model.CategoryId))
+        {
+            ModelState.AddModelError(nameof(model.CategoryId), "Categoria aleasa nu exista.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            // lista categoriilor nu vine din formular deci o completam din nou
+            model.Categories = await GetAllCategories();
+            return View(model);
+        }
+
+        // salvam poza pe disc si primim path-ul ei
+        var imageUrl = await _imageStorage.SaveImageAsync(model.Image!);
+
+        // construim anuntul pe server doar din campurile permise
+        var listing = new Listing
+        {
+            Title = model.Title.Trim(),
+            Description = model.Description.Trim(),
+            Price = model.Price!.Value,
+            Stock = model.Stock!.Value,
+            Condition = model.Condition,
+            CategoryId = model.CategoryId!.Value,
+            ImageUrl = imageUrl,
+            ApprovalStatus = ListingApprovalStatus.InAsteptare,
+            UserId = _userManager.GetUserId(User)
+        };
+
+        _db.Listings.Add(listing);
+        await _db.SaveChangesAsync();
+
+        TempData["Message"] = "Anuntul a fost trimis spre aprobare. Va aparea in catalog dupa ce il aproba un administrator.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    // lista categoriilor pentru dropdown
+    [NonAction]
+    public async Task<IEnumerable<SelectListItem>> GetAllCategories()
+    {
+        return await _db.Categories
+            .OrderBy(c => c.Name)
+            .Select(c => new SelectListItem
+            {
+                Value = c.CategoryId.ToString(),
+                Text = c.Name
+            })
+            .ToListAsync();
     }
 }

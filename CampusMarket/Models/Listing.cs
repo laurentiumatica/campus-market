@@ -6,9 +6,9 @@ namespace CampusMarket.Models;
 
 public enum ProductCondition //enum pentru conditia in care este produsul
 {
-    Nou = 0,
-    CaNou = 1,
-    Folosit = 2
+    [Display(Name = "Nou")] Nou = 0,
+    [Display(Name = "Ca nou")] CaNou = 1,
+    [Display(Name = "Folosit")] Folosit = 2
 }
 
 public enum ListingApprovalStatus //enum pentru statusul de aprobare al listing-ului
@@ -31,7 +31,7 @@ public class Listing
     [Precision(18,2)] [Range(0.0,9999.0,MinimumIsExclusive = true, ErrorMessage = "Pretul trebuie sa fie o valoare strict pozitiva!")]
     public decimal Price { get; set; } = 0; //punem RangeAttribute cu MinimumIsExclusive = true ca sa impunem conditia Price > 0
     
-    [Range(0,9999,ErrorMessage = "Stocul trebuie sa fie o valoare mai mare sau egala cu 0!")]
+    [Range(0,9999,ErrorMessage = "Stocul trebuie sa fie o valoare mai mare sau egal cu 0!")]
     public int Stock { get; set; } = 0; //same ca mai sus dar fara excluderea minimului din range, pentru Stock >= 0
     
     [Required] public ProductCondition? Condition { get; set; } = null; //nullable ca sa nu setam Nou/Ca Nou/Folosit by default pentru un nou listing
