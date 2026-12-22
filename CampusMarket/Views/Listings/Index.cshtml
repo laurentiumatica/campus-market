@@ -1,0 +1,59 @@
+@model List<Listing>
+
+@{
+    ViewData["Title"] = "Anunturi";
+}
+
+@* numele categoriei daca s-a filtrat, altfel toate anunturile *@
+<h2 class="mb-4">@(ViewBag.CategoryName ?? "Toate anunturile")</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Nu exista anunturi in aceasta sectiune.
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        @foreach (var listing in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="@listing.ImageUrl" class="card-img-top listing-img" alt="@listing.Title" />
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-secondary align-self-start mb-2">@listing.Category?.Name</span>
+                        <h5 class="card-title">@listing.Title</h5>
+                        <p class="card-text fw-bold fs-5 mt-auto">@listing.Price lei</p>
+                        <a asp-action="Details" asp-route-id="@listing.ListingId" class="btn btn-outline-primary">Vezi detalii</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @* paginarea afisata doar daca exista mai mult de o pagina *@
+    @if (ViewBag.lastPage > 1)
+    {
+        <nav aria-label="Paginare anunturi" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item">
+                    <a class="page-link" href="@ViewBag.PaginationBaseUrl=1" aria-label="Prima pagina">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                @for (int i = 1; i <= ViewBag.lastPage; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@ViewBag.PaginationBaseUrl=@i">@i</a>
+                    </li>
+                }
+                <li class="page-item">
+                    <a class="page-link" href="@ViewBag.PaginationBaseUrl=@ViewBag.lastPage" aria-label="Ultima pagina">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    }
+}
