@@ -113,18 +113,28 @@ public class SeedData
                 );
             }
             
-            if (!context.Categories.Any())
-            {
-                context.Categories.AddRange(
-                    new Category { Name = "Manuale"},
-                    new Category { Name = "Electronice"},
-                    new Category { Name = "Rechizite"}
-                );
+            //if (!context.Categories.Any())
+            //{
+            //    context.Categories.AddRange(
+            //        new Category { Name = "Manuale"},
+            //        new Category { Name = "Electronice"},
+            //        new Category { Name = "Rechizite"}
+            //    );
 
- 
-                // salvam ca sa avem la listings categoriile deja in bd
+            // verificam individual fiecare denumire inainte de a o adauga,
+            // in cazul in care bd ul contine deja categorii
+            foreach(var name in new[] { "Manuale", "Electronice", "Rechizite"})
+            {
+                if(!context.Categories.Any(c => c.Name == name))
+                {
+                    context.Categories.Add(new Category { Name = name });
+                }
+
                 context.SaveChanges();
+                // salvam ca sa avem la listings categoriile deja in bd
+                
             }
+            
 
             if (!context.Listings.Any())
             {
