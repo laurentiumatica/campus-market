@@ -41,6 +41,29 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
+app.UseAuthentication();
+
+// actualizeaza cookie-ul utilizatorului imediat ce primeste rolul Seller in baza de date
+app.Use(async (context, next) =>
+{
+    if (context.User.Identity?.IsAuthenticated == true &&
+        context.User.IsInRole("User") &&
+        !context.User.IsInRole("Seller"))
+    {
+        var userManager = context.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
+        var signInManager = context.RequestServices.GetRequiredService<SignInManager<ApplicationUser>>();
+        var user = await userManager.GetUserAsync(context.User);
+
+        if (user != null && await userManager.IsInRoleAsync(user, "Seller"))
+        {
+            await signInManager.RefreshSignInAsync(user);
+            context.User = await signInManager.CreateUserPrincipalAsync(user);
+        }
+    }
+
+    await next();
+});
+
 app.UseAuthorization();
 
 app.MapStaticAssets();
