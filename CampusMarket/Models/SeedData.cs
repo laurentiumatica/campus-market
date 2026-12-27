@@ -112,14 +112,6 @@ public class SeedData
                     }
                 );
             }
-            
-            //if (!context.Categories.Any())
-            //{
-            //    context.Categories.AddRange(
-            //        new Category { Name = "Manuale"},
-            //        new Category { Name = "Electronice"},
-            //        new Category { Name = "Rechizite"}
-            //    );
 
             // verificam individual fiecare denumire inainte de a o adauga,
             // in cazul in care bd ul contine deja categorii
