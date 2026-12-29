@@ -10,4 +10,5 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Listing> Listings { get; set; }
     public DbSet<SellerRequest> SellerRequests { get; set; }
     public DbSet<CartItem> CartItems { get; set; }
+    public DbSet<Favorite> Favorites { get; set; }
 }
