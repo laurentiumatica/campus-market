@@ -1,0 +1,106 @@
+﻿@model IEnumerable<CampusMarket.Models.Favourite>
+
+@{
+    ViewData["Title"] = "Favoritele mele";
+}
+
+<h2>Favoritele mele</h2>
+<hr />
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Nu ai salvat inca niciun anunt la favorite.
+        <a asp-controller="Listings" asp-action="Index" class="alert-link">Vezi anunturile disponibile</a>.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Produs</th>
+                    <th>Pret</th>
+                    <th>Adaugat la</th>
+                    <th>Actiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var listing = item.Listing;
+                    var isAvailable = listing != null
+                        && listing.ApprovalStatus == ListingApprovalStatus.Aprobat
+                        && listing.Stock > 0;
+
+                    <tr>
+                        <td>
+                            @if (listing != null)
+                            {
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@listing.ImageUrl"
+                                         alt="@listing.Title"
+                                         class="rounded"
+                                         style="width: 64px; height: 64px; object-fit: cover;" />
+                                    <div>
+                                        <a asp-controller="Listings"
+                                           asp-action="Details"
+                                           asp-route-id="@listing.ListingId"
+                                           class="fw-semibold text-decoration-none">
+                                            @listing.Title
+                                        </a>
+                                        <div class="small text-muted">@listing.Category?.Name</div>
+                                        @if (!isAvailable)
+                                        {
+                                            <div class="small text-danger fw-semibold">Produsul nu mai este disponibil.</div>
+                                        }
+                                        else
+                                        {
+                                            <div class="small text-muted">Stoc disponibil: @listing.Stock buc.</div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </td>
+                        <td class="fw-semibold">@(listing != null ? $"{listing.Price:0.00} lei" : "-")</td>
+                        <td>@item.AddedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                @if (listing != null)
+                                {
+                                    <a asp-controller="Listings"
+                                       asp-action="Details"
+                                       asp-route-id="@listing.ListingId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Vezi anunt
+                                    </a>
+                                }
+                                <form asp-action="Remove" method="post">
+                                    <input type="hidden" name="listingId" value="@item.ListingId" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Elimina</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
