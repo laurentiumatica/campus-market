@@ -49,13 +49,17 @@
                     </li>
                 </ul>
                 <ul class="navbar-nav">
-                    @if (User.IsInRole("User"))
+                    @if (User.IsInRole("User") || User.IsInRole("Seller"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#" title="Coș" aria-label="Coș"><i class="bi bi-cart"></i></a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cart" asp-action="Index" title="Cos" aria-label="Cos">
+                                <i class="bi bi-cart"></i>
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#" title="Favorite" aria-label="Favorite"><i class="bi bi-star"></i></a>
+                            <a class="nav-link text-dark" href="#" title="Favorite" aria-label="Favorite">
+                                <i class="bi bi-star"></i>
+                            </a>
                         </li>
                     }
                     @if (User.IsInRole("User") && !User.IsInRole("Seller"))

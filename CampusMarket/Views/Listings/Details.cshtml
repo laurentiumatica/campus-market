@@ -1,3 +1,4 @@
+@using System.Security.Claims
 @model Listing
 
 @{
@@ -11,9 +12,28 @@
         ProductCondition.Folosit => "Folosit",
         _ => "-"
     };
+
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isOwner = currentUserId != null && currentUserId == Model.UserId;
 }
 
-<a asp-action="Index" class="btn btn-link px-0 mb-3">&laquo; Inapoi la anunturi</a>
+<a asp-action="Index" class="btn btn-link px-0 mb-3">« Inapoi la anunturi</a>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
 
 <div class="row g-4">
     <div class="col-md-6">
@@ -40,6 +60,42 @@
             </li>
             <li><strong>Vanzator:</strong> @Model.User?.FullName</li>
         </ul>
+
+        <div class="mt-3">
+            @if (isOwner)
+            {
+                <div class="alert alert-secondary">
+                    Acesta este anuntul tau. Nu poti adauga propriile produse in cos.
+                </div>
+            }
+            else if (Model.Stock <= 0)
+            {
+                <div class="alert alert-danger">
+                    Produsul nu mai este disponibil.
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex align-items-end gap-2">
+                    <input type="hidden" name="listingId" value="@Model.ListingId" />
+                    <div>
+                        <label for="quantity" class="form-label mb-1">Cantitate</label>
+                        <input type="number"
+                               id="quantity"
+                               name="quantity"
+                               value="1"
+                               min="1"
+                               max="@Model.Stock"
+                               class="form-control"
+                               style="width: 90px;"
+                               required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-cart-plus me-1"></i>Adauga in cos
+                    </button>
+                </form>
+            }
+        </div>
 
         <h5 class="mt-4">Descriere</h5>
         <p>@Model.Description</p>
