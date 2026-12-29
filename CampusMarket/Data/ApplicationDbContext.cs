@@ -9,4 +9,5 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Category> Categories { get; set; }
     public DbSet<Listing> Listings { get; set; }
     public DbSet<SellerRequest> SellerRequests { get; set; }
+    public DbSet<CartItem> CartItems { get; set; }
 }
