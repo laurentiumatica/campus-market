@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 namespace CampusMarket.Models;
 
 [Index(nameof(UserId), nameof(ListingId), IsUnique = true)]
-public class Favorite
+public class Favourite
 {
-    [Key] public int FavoriteId { get; set; }
+    [Key] public int FavouriteId { get; set; }
 
     [Required] public string UserId { get; set; } = string.Empty;
 

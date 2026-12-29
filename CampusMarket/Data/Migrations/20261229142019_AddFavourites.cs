@@ -12,10 +12,10 @@ namespace CampusMarket.Data.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Favorites",
+                name: "Favourites",
                 columns: table => new
                 {
-                    FavoriteId = table.Column<int>(type: "int", nullable: false)
+                    FavouriteId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     ListingId = table.Column<int>(type: "int", nullable: false),
@@ -23,15 +23,15 @@ namespace CampusMarket.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Favorites", x => x.FavoriteId);
+                    table.PrimaryKey("PK_Favourites", x => x.FavouriteId);
                     table.ForeignKey(
-                        name: "FK_Favorites_AspNetUsers_UserId",
+                        name: "FK_Favourites_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Favorites_Listings_ListingId",
+                        name: "FK_Favourites_Listings_ListingId",
                         column: x => x.ListingId,
                         principalTable: "Listings",
                         principalColumn: "ListingId",
@@ -39,13 +39,13 @@ namespace CampusMarket.Data.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Favorites_ListingId",
-                table: "Favorites",
+                name: "IX_Favourites_ListingId",
+                table: "Favourites",
                 column: "ListingId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Favorites_UserId_ListingId",
-                table: "Favorites",
+                name: "IX_Favourites_UserId_ListingId",
+                table: "Favourites",
                 columns: new[] { "UserId", "ListingId" },
                 unique: true);
         }
@@ -54,7 +54,7 @@ namespace CampusMarket.Data.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Favorites");
+                name: "Favourites");
         }
     }
 }

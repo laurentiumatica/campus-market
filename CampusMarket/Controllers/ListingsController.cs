@@ -96,6 +96,13 @@ public class ListingsController : Controller
             return NotFound();
         }
 
+        var userId = _userManager.GetUserId(User);
+        ViewBag.IsFavourite = userId != null && await _db.Favourites
+            .AnyAsync(f => f.UserId == userId && f.ListingId == id);
+        // daca nu e vizitator neautentificat(userId != null)
+        // verificam daca produsul se afla in favorite
+        // (ne folosim de flag pentru a alterna butonul adauga/elimina favorite in view)
+
         return View(listing);
     }
     

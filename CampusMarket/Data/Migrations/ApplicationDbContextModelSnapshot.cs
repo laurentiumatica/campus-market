@@ -146,13 +146,13 @@ namespace CampusMarket.Data.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("CampusMarket.Models.Favorite", b =>
+            modelBuilder.Entity("CampusMarket.Models.Favourite", b =>
                 {
-                    b.Property<int>("FavoriteId")
+                    b.Property<int>("FavouriteId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FavoriteId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FavouriteId"));
 
                     b.Property<DateTime>("AddedAt")
                         .HasColumnType("datetime2");
@@ -164,14 +164,14 @@ namespace CampusMarket.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.HasKey("FavoriteId");
+                    b.HasKey("FavouriteId");
 
                     b.HasIndex("ListingId");
 
                     b.HasIndex("UserId", "ListingId")
                         .IsUnique();
 
-                    b.ToTable("Favorites");
+                    b.ToTable("Favourites");
                 });
 
             modelBuilder.Entity("CampusMarket.Models.Listing", b =>
@@ -422,7 +422,7 @@ namespace CampusMarket.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("CampusMarket.Models.Favorite", b =>
+            modelBuilder.Entity("CampusMarket.Models.Favourite", b =>
                 {
                     b.HasOne("CampusMarket.Models.Listing", "Listing")
                         .WithMany()
